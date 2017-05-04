@@ -5,7 +5,7 @@ At the beginning of carCode.ino an Ultrasonic object is made with the parameters
 
     Ultrasonic Ultrasonic(A4, A5);
 
-
+The `distanceRead()` method returns the distance in centimeters that the ultrasonic sensor is currently reading. If there is something close to the car (<= 50 centimeters) then we want to send a 1 back to the glove so that it can give haptic feedback to the user otherwise a 0 is sent.
 
     if(Ultrasonic.distanceRead()<50)
     {
@@ -16,3 +16,6 @@ At the beginning of carCode.ino an Ultrasonic object is made with the parameters
 
 # Moving the Car
 
+The movement of the car is all handled in the `void move(char * data)` function. 
+
+    switch(data[0])
