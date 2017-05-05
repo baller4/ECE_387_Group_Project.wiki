@@ -32,7 +32,7 @@ This small motor was great for our project, because it provided phone like vibra
 
 The HC-SR04 ultrasonic sensor is a very simple module that allows the user to detect the distance in front of the sensor. It works very simply by sending out a high frequency signal and if that signal hits an object, then it will bounce back and be read by the sensor. The time it takes for the signal to return is then used to calculate the distance.I chose to use the HC-SR04 because of how easy the libraries are to use. It's very straight forward to use and adds an element of environmental awareness to a project. It runs on 5 V and only requires two input pins on the Arduino. The distance can then be calculate with the formula:
 
-                                  ```Distance=(time*speed of light)/2````
+                                  `Distance=(time*speed of light)/2`
 
 
 This formula provides the distance in centimeters. The function Ultrasonic.distanceRead() will actually perform this calculation. I have provided a link below for the data sheet, if you are more interested in how it works.
