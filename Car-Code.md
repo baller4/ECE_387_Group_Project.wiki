@@ -1,4 +1,6 @@
 # Ultrasonic data
+For the ultrasonic sensor we used a library made by Erick Simões and can be found [here](https://github.com/baller4/ECE_387_Group_Project/tree/master/Libraries/Ultrasonic) in our repository and his github can be found [here](https://github.com/ErickSimoes/Ultrasonic).
+
 At the beginning of carCode.ino an Ultrasonic object is made with the parameters of the trig and echo pins. In our example the trig pin is connected to A4 on the Arduino and the echo pin is connected to A5 on the Arduino. While analog pin are being used in our case, the ultrasonic sensor only requires digital pins to work. 
 
     Ultrasonic Ultrasonic(A4, A5);
