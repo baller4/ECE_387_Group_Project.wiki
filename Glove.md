@@ -23,6 +23,7 @@ The below is reading and processing the movement from the IMU and sending it to 
    myIMU.ay = (float)myIMU.accelCount[1] * myIMU.aRes - myIMU.accelBias[1];
 ````
 
+The below is the directional movement logic that sets the intensity of movement by registering the tilt angle.
 ```if(myIMU.ay>-0.200&&myIMU.ay<0.200){
       carDirac=0;
     }
