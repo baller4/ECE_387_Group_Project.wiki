@@ -70,3 +70,5 @@ This gives us values between 0 and 1016, which allowed us to have three differen
 
 These three thresholds which determined whether the car should go forwards, backwards, or stand still.
 
+**Haptic Driver:**
+
