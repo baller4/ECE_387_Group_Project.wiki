@@ -20,6 +20,78 @@ For the motorshield we modified the Seeed Motor Shield Library which can be foun
 
     analogWrite(SPEEDPIN_A,map(0-_speed,0,100,0,255));
 
-The movement of the car is all handled in the `void move(char * data)` function. 
+The movement of the car is all handled in the `void move(char * data)` function where data[0] should indicate the speed and data[1] should indicate the direction. This data array comes from the `readData()` function because the movement information is transmitted by the glove controller. In the first switch statement the speed is set to forward (100), backwards (-100), or stoped (0) based off of data[0] as seen below. 
 
-    switch(data[0])
+    switch(data[0]){
+      case 0:
+      speed0=0;
+      speed1=0;
+      break;        
+      case 1:
+      speed0=100;
+      speed1=100;
+      break;
+      case -1:
+      speed0=-100;
+      speed1=-100;
+      break;
+      default:
+      Serial.println("error");
+      speed0=0;
+      speed1=0;
+    }
+
+In the second switch statement the speeds of the motors are adjusted to cause one motor to move slower so that the car turns. A negative number indicates a left turn and therefore a lower speed on the left motor and vice versa for a positive number. A 0 indicates no turn and therefore no change in speed. When a change in speed occurs the farther the number is from 0 the larger the difference in motor speeds and the greater the turn.All of this is determine by data[0] which can be seen below;
+
+    switch(data[1]){
+      case -3:
+      if(speed1>0){
+        speed1-=45;
+      }else{
+        speed1+=45;
+      }
+      break;
+      case -2:
+      if(speed1>0){
+        speed1-=30;
+      }else{
+        speed1+=30;
+      }
+      break;
+      case -1:
+      if(speed1>0){
+        speed1-=15;
+      }else{
+        speed1+=15;
+      }
+      break;
+      case 0:
+      speed0 = speed0;
+      speed1 = speed1;
+      break;      
+      case 1:
+      if(speed0>0){
+        speed0-=15;
+      }else{
+        speed0+=15;
+      }
+      break;
+      case 2:
+      if(speed0>0){
+        speed0-=30;
+      }else{
+        speed0+=30;
+      }
+      break;
+      case 3:
+      if(speed0>0){
+        speed0-=45;
+      }else{
+        speed0+=45;
+      }
+      break;
+      default:
+      Serial.println("error");
+      speed0=0;
+      speed1=0;
+    }
