@@ -13,6 +13,7 @@ In order to control the motors  we used the [Seeed Motor Shield V2.0](http://wik
 For power on the car we are using the 4 AA batery pack that comes with the car chassis, which can be found above, and a 3 AAA battery pack that we found in series to supply enough voltage for the Vin pin of the Arduino and motors.
 
 **Haptic Driver:**
+
 ![](https://github.com/baller4/ECE_387_Group_Project/blob/master/Media/haptic%20driver.PNG)
 
 This chip is used to drive an LRA or ERM motor, in order to add simple haptics to a project. This driver in particular, was very nice to work with because it has tons of pre-loaded waveforms. If you would like more information on this driver, then please check out this other repository:
