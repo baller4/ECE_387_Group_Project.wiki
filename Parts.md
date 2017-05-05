@@ -16,6 +16,10 @@ For power on the car we are using the 4 AA batery pack that comes with the car c
 
 ![](https://github.com/baller4/ECE_387_Group_Project/blob/master/Media/haptic%20driver.PNG)
 
+This driver can be bought at: 
+
+https://www.sparkfun.com/products/14031?_ga=2.194916260.808284238.1493944850-1109133566.1486931036
+
 This chip is used to drive an LRA or ERM motor, in order to add simple haptics to a project. This driver in particular, was very nice to work with because it has tons of pre-loaded waveforms. If you would like more information on this driver, then please check out this other repository:
 
 https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/wiki/SparkFun-Haptic-Motor-Driver---DRV2605L
