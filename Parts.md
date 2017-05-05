@@ -46,3 +46,9 @@ Link: https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE
 ![](https://github.com/baller4/ECE_387_Group_Project/blob/master/Media/softpotpic.PNG)
 
 The softpot was used to control the speed of the car. The resistance of the softpot linearly changes from 100 Ohms to 10,000 Ohms. We were able to read this changing resistance by creating a simple voltage divider. This gives us values between 0 and 1016, which allowed us to have different thresholds
+
+**SparkFun IMU Breakout - MPU-9250**
+
+![](https://cdn.sparkfun.com//assets/parts/1/1/3/0/6/13762-00a.jpg)
+
+https://cdn.sparkfun.com/assets/learn_tutorials/5/5/0/MPU9250REV1.0.pdf
