@@ -33,4 +33,17 @@ The softpot was used to control the speed of the car. The resistance of the soft
 
  ` sensorValue = analogRead(SENSOR_PIN);`
 
-This gives us values between 0 and 1016, which allowed us to have three different speed thresholds.
+This gives us values between 0 and 1016, which allowed us to have three different thresholds as shown below:
+
+```int sensorValue;
+  sensorValue = analogRead(SENSOR_PIN);
+  if (sensorValue<=100&&sensorValue>=0){
+    carSpeed=0;
+  }
+  else if(sensorValue>100&&sensorValue<=400){
+    carSpeed=-1;
+  }
+  else {
+    carSpeed=1;
+  }````
+
