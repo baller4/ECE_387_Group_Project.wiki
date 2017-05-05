@@ -52,5 +52,5 @@ The softpot was used to control the speed of the car. The resistance of the soft
 ![](https://cdn.sparkfun.com//assets/parts/1/1/3/0/6/13762-00a.jpg)
 
 The MPU-9250 is a versatile 9 DoF chip. This chip contains a 3-axis accelerometer, 3-axis gyroscope, and a 3-axis magnetometer. 
+[SparkFun IMU Breakout IMU - MPU-9250 Data Sheet](https://cdn.sparkfun.com/assets/learn_tutorials/5/5/0/MPU9250REV1.0.pdf)
 
-https://cdn.sparkfun.com/assets/learn_tutorials/5/5/0/MPU9250REV1.0.pdf
