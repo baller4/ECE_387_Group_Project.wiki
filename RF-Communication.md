@@ -42,30 +42,42 @@ Then in the void setup(), the following code was used for communication.
 
 A sample loop that sends data then reads from the other transceiver can be seen below, it follows a similar pattern used on the glove code. The code on the other transceiver's arduino would be the same expect send() and readData() would be flipped.
 
-`void loop() {
+`void loop() {`
 
-    `send(carData[0], carData[1]); //carData is an character array of length 2`
+  `send(carData[0], carData[1]); //carData is an character array of length 2`
 
-    `delay(200); //delays between should be greater than 50 milliseconds
+  `delay(200); //delays between should be greater than 50 milliseconds`
 
-    `readData();`
+  `readData();`
 
-    `delay(200);`
+  `delay(200);`
 
 `}`
 
-The send(char a, char b) method above is the same that was used by the glove. The key components of this function's code are defined below.
+The send(char a, char b) method above is the same that was used by the glove. The glove sent the desired car speed and car direction to the car's transceiver using this method. The key components of this function's code are defined below.
 
 `void send(char out1, char out2) {`
 
-  `char data[] = {out1, out2};`
+  `char dataSent[] = {out1, out2};`
 
   `radio.stopListening();`
 
   `bool rslt;`
 
-  `rslt = radio.write(&data, sizeof(data));`
+  `rslt = radio.write(&dataSent, sizeof(dataSent));`
 
   `radio.startListening();`
+
+`}`
+
+The car's send method was only slightly different with the form send(void) it would send a 0 or 1 for Ultrasonic data. The readData() method was used to receive this 0 or 1 from the car signaling if it was close to an object (1) or not (0).
+
+`void readData() {`
+
+  `if (radio.available()) {`
+
+  `radio.read(&dataReceived, sizeof(dataReceived)); //dataReceived's size must match the size of dataSent from the other transceiver`
+
+  `}`
 
 `}`
