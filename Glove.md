@@ -72,10 +72,6 @@ These three thresholds which determined whether the car should go forwards, back
 
 **DRV2605L Haptic Driver:**
 
-This driver can be bought at: 
-
-https://www.sparkfun.com/products/14031?_ga=2.194916260.808284238.1493944850-1109133566.1486931036
-
 This driver is great because it has around 100 pre-loaded waveforms, which allows you to drive certain vibration patterns. If you are having problems downloading the libraries, or anything haptics related for that matter, then please check out: https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/wiki/SparkFun-Haptic-Motor-Driver---DRV2605L
 
 Below is how you include the haptic driver library:
