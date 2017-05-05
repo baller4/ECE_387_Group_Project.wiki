@@ -16,7 +16,7 @@ The below is just the initialization of the libraries that the IMU utilizes.
 This is a setting up an object for the IMU. 
 `MPU9250 myIMU;`
 
-This is to calibrate the accelerometer and gyroscope bias registers.
+This is the function that I had to find in Kris Weiner's github to calibrate the accelerometer and gyroscope bias registers. the call for this is '.aRes'.
 ` myIMU.calibrateMPU9250(myIMU.gyroBias, myIMU.accelBias);`
 
 The below is reading and processing the movement from the IMU and sending it to the arduino for processing.
