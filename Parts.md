@@ -41,3 +41,8 @@ This formula provides the distance in centimeters. The function Ultrasonic.dista
 
 Link: https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/blob/master/Documentation/HCSR04%20ultrasonic%20sensor.pdf
 
+**Softpot Membrane Potentiometer - 50MM**
+
+![](https://github.com/baller4/ECE_387_Group_Project/blob/master/Media/softpotpic.PNG)
+
+The softpot was used to control the speed of the car.
