@@ -1,4 +1,6 @@
-# ECE 387 Group Project
+# ECE 387: Embedded Systems Design, Group Project
+
+by Isaac Stieger, Parth Patel, Tanner McWhorter, and Ian Baker
 
 ## Introduction
 
