@@ -20,5 +20,10 @@ This chip is used to drive an LRA or ERM motor, in order to add simple haptics t
 
  https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/wiki
 
+**LRA Motor**
+
+![](https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/blob/master/Media/VibrationMotor.jpg)
+
+This small motor was great for our project, because it provided phone like vibrations while not getting in the way of the more useful components. You do need to be careful with the wires, because they do break off very easily.
 
 
