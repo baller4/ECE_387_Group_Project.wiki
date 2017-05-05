@@ -4,6 +4,25 @@ The glove consists of a gyro, a soft pot, a haptic driver, transceiver, and an l
 For this project we utilized the Inertial Mass Unit (IMU) from sparkfun, [SparkFun IMU Breakout - MPU-9250](https://www.sparkfun.com/products/13762). 
 The accelerometer was used in order to control the direction movement of the vehicle. The arduino takes in the analog data from the IMU and processes the values in a range from -1 to 1. The directional representation being MAXIMUM LEFT = -1, NO MOVEMENT = 0, MAXIMUM RIGHT = 1. 
 
+The below is just the initialization of the libraries that the IMU utilizes.
+
+```#include <MPU9250.h>
+#include <quaternionFilters.h>
+#include <Wire.h>
+#include <SPI.h>
+````
+This is a setting up an object for the IMU. 
+`MPU9250 myIMU;`
+
+This is to calibrate the accelerometer and gyroscope bias registers.
+` myIMU.calibrateMPU9250(myIMU.gyroBias, myIMU.accelBias);`
+
+The below is reading and processing the movement from the IMU and sending it to the arduino for processing.
+```myIMU.readAccelData(myIMU.accelCount);  // Read the x/y/z adc values
+   myIMU.getAres();
+   myIMU.ay = (float)myIMU.accelCount[1] * myIMU.aRes - myIMU.accelBias[1];
+````
+
 ```if(myIMU.ay>-0.200&&myIMU.ay<0.200){
       carDirac=0;
     }
