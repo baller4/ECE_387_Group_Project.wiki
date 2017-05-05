@@ -1,18 +1,33 @@
-**Car:**
+## Car
+
 The car chassis that we used was the [Sparkfun Magician Chassis](https://www.sparkfun.com/products/retired/12866) which can be seen below.
+
 ![Magician Chassis](https://cdn.sparkfun.com//assets/parts/9/7/3/8/12866-01.jpg)
 
-Sadly this product is no longer made an has been replace by the [Shadow Chassis](https://www.sparkfun.com/products/13301)
+Sadly this product is no longer made, and has been replace by the [Shadow Chassis](https://www.sparkfun.com/products/13301)
 which does not come with any motors light the Magician Chassis.
 
-**Motor control:**
-In order to control the motors  we used the [Seeed Motor Shield V2.0](http://wiki.seeed.cc/Motor_Shield_V2.0/) which is basically just a dual h-bridge based off of the common L298 chip. For our implementation of the motor shield it could easily be replaced by any dual h-bridge. 
+
+## Motor control
+
+In order to control the motors  we used the [Seeed Motor Shield V2.0](http://wiki.seeed.cc/Motor_Shield_V2.0/) which is basically just a dual h-bridge based off of the common L298 chip. For our implementation of the motor shield it could easily be replaced by any dual h-bridge.
+
 ![SeeedMotorShield](https://raw.githubusercontent.com/SeeedDocument/Motor_Shield_V2.0/master/image/500px-Motorshield_01.jpg)
 
-**Power:**
+
+## Power
+
 For power on the car we are using the 4 AA batery pack that comes with the car chassis, which can be found above, and a 3 AAA battery pack that we found in series to supply enough voltage for the Vin pin of the Arduino and motors.
 
-**Haptic Driver:**
+
+## RF Communication
+
+For communication we used two nRF2401+ 2.4GHz Wireless RF transceivers. A 10 pack can be bought on amazon for $12 [here.](https://www.amazon.com/Arduino-NRF24L01-2-4GHz-Wireless-Transceiver/dp/B00O9O868G)
+
+![](http://d26lpennugtm8s.cloudfront.net/stores/361/642/products/nrf24l01-nrf24l01-wireless-module-2-4g-wireless-communication-module-upgrade-module2-32738f46958e71ec4814792458299450-480-0.jpg)
+
+
+## Haptic Driver
 
 ![](https://github.com/baller4/ECE_387_Group_Project/blob/master/Media/haptic%20driver.PNG)
 
@@ -26,13 +41,15 @@ https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-M
 
 The data sheet can be found at: https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/blob/master/Documentation/drv2605l.pdf
 
-**LRA Motor:**
+
+## LRA Motor
 
 ![](https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/blob/master/Media/VibrationMotor.jpg)
 
 This small motor was great for our project, because it provided phone like vibrations while not getting in the way of the more useful components. You do need to be careful with the wires, because they do break off very easily.
 
-**Ultrasonic Sensor:**
+
+## Ultrasonic Sensor
 
 ![](https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/blob/master/Media/HC-SR04.jpg)
 
@@ -45,13 +62,15 @@ This formula provides the distance in centimeters. The function Ultrasonic.dista
 
 Link: https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/blob/master/Documentation/HCSR04%20ultrasonic%20sensor.pdf
 
-**Softpot Membrane Potentiometer - 50MM**
+
+## Softpot Membrane Potentiometer - 50MM
 
 ![](https://github.com/baller4/ECE_387_Group_Project/blob/master/Media/softpotpic.PNG)
 
 The softpot was used to control the speed of the car. The resistance of the softpot linearly changes from 100 Ohms to 10,000 Ohms. We were able to read this changing resistance by creating a simple voltage divider. This gives us values between 0 and 1016, which allowed us to have different thresholds
 
-**SparkFun IMU Breakout - MPU-9250**
+
+## SparkFun IMU Breakout - MPU-9250
 
 ![](https://cdn.sparkfun.com//assets/parts/1/1/3/0/6/13762-00a.jpg)
 
