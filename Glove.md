@@ -70,5 +70,60 @@ This gives us values between 0 and 1016, which allowed us to have three differen
 
 These three thresholds which determined whether the car should go forwards, backwards, or stand still.
 
-**Haptic Driver:**
+**DRV2605L Haptic Driver:**
+
+This driver can be bought at: 
+
+https://www.sparkfun.com/products/14031?_ga=2.194916260.808284238.1493944850-1109133566.1486931036
+
+This driver is great because it has around 100 pre-loaded waveforms, which allows you to drive certain vibration patterns. If you are having problems downloading the libraries, or anything haptics related for that matter, then please check out: https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/wiki/SparkFun-Haptic-Motor-Driver---DRV2605L
+
+Below is how you include the haptic driver library:
+
+```#include <Sparkfun_DRV2605L.h>
+#include <Wire.h>
+#include <Ultrasonic.h>
+SFE_HMD_DRV2605L HMD;     //Is needed for the haptic driver's library
+````
+
+Below is the code that needs to be in the setup loop:
+
+```  HMD.Mode(0x00); //get out of standby and use internal trigger (using GO command)
+  HMD.MotorSelect(0x0A); //This selects the type of motor that you are using. specific to the type of ERM that I used
+  HMD.Library(6); //This selects the library that is used for the motor that your using. change to 7 for ERM motors 
+  HMD.begin(); // Initiates the chip
+````
+Below is the code that drives a clicking waveform with an intensity of 100. We didn't want the haptics to mess with the gyro data, therefore we didn't drive it at it's full potential.
+
+```  HMD.Waveform(40,100);
+  HMD.go();
+````
+
+Below is the code that stops the waveform:
+
+```HMD.stop();
+````
+So if there is a signal from the RC car, then the motor will drive with a clicking pattern that is close to a heartbeat. There is only one signal that is being transmitted from the car to the glove. The code below illustrates the haptics method that we used to drive the haptics:
+
+```void haptics(char input) {
+boolean haptic = false;
+Serial.print("Input: ");
+Serial.println(input, DEC);
+if(input == 1) {
+  haptic = true;
+}
+else {
+  haptic = false;
+}
+
+ if(haptic){
+  HMD.Waveform(40,100);
+  HMD.go();
+ }
+ else{
+  HMD.stop();
+ }
+ Serial.println(".");
+}
+````
 
