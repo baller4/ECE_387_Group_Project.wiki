@@ -1,8 +1,8 @@
 The glove consists of a gyro, a soft pot, a haptic driver, transceiver, and an lra motor. The glove is used to control the RC car with simple and easy motions. If the car happens to get too close to an object, then the glove will start vibrating to let the user know that it is about o hit something. We will now break down the individual components of the glove.
 
 **Gyro:**
-For this 
-The gyro was used in order to control the direction of the car. We utilized the accelerometer data that was supplied from the Inertial Mass Unit.
+For this project we utilized the Inertial Mass Unit (IMU) from sparkfun, [SparkFun IMU Breakout - MPU-9250](https://www.sparkfun.com/products/13762). 
+The accelerometer was used in order to control the direction of the car. We utilized the accelerometer data that was supplied from the Inertial Mass Unit.
 
 ```if(myIMU.ay>-0.200&&myIMU.ay<0.200){
       carDirac=0;
