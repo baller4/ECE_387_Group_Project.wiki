@@ -16,6 +16,10 @@ The `distanceRead()` method returns the distance in centimeters that the ultraso
 
 # Moving the Car
 
+For the motorshield we modified the Seeed Motor Shield Library which can be found [here](https://github.com/baller4/ECE_387_Group_Project/tree/master/Libraries/SeeedMotorShieldV2-master) in our repository and the original can be downloaded from their website [here](http://wiki.seeed.cc/Motor_Shield_V2.0/). The library needed to be modified because the original code used seeed_pwm file to do pwm by manipulating the registers of the Atmega328p chip but only for pins 9 and 10. Pins 9 and 10 were needed for the RF transmitter so we bypassed seed_pwm by using analogWrite for pwm instead as seen below.
+
+    analogWrite(SPEEDPIN_A,map(0-_speed,0,100,0,255));
+
 The movement of the car is all handled in the `void move(char * data)` function. 
 
     switch(data[0])
