@@ -2,6 +2,7 @@ The glove consists of a gyro, a soft pot, a haptic driver, transceiver, and an l
 
 **Gyro:**
 For this project we utilized the Inertial Mass Unit (IMU) from sparkfun, [SparkFun IMU Breakout - MPU-9250](https://www.sparkfun.com/products/13762). 
+Initially when using the IMU we were utilizing the raw data values that were generated which had varying values from -20000 to 20000. This was very hard to control, although it allowed us to define a better scale for the thresholds of the turning data that were to be sent to the car. After looking at the library and looking at the documentation provided by the gentlemen that wrote the library for all MPU-9250 9DoF devices, [Kris Weiner](https://github.com/kriswiner/MPU-9250),  
 The accelerometer was used in order to control the direction movement of the vehicle. The arduino takes in the analog data from the IMU and processes the values in a range from -1 to 1. The directional representation being MAXIMUM LEFT = -1, NO MOVEMENT = 0, MAXIMUM RIGHT = 1. 
 
 The below is just the initialization of the libraries that the IMU utilizes.
