@@ -45,5 +45,8 @@ This gives us values between 0 and 1016, which allowed us to have three differen
   }
   else {
     carSpeed=1;
-  }````
+  }
+````
+
+These three thresholds
 
