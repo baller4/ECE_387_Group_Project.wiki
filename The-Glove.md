@@ -104,7 +104,8 @@ HMD.stop();
 ````
 So if there is a signal from the RC car, then the motor will drive with a clicking pattern that is close to a heartbeat. We were unable to use the PWM mode, so we had to use the internal trigger mode. For some reason, when it was in PWM mode, if it was ever triggered, then the system would freeze. There is only one signal that is being transmitted from the car to the glove. The code below illustrates the haptics method that we used to drive the haptics:
 
-```void haptics(char input) {
+```
+void haptics(char input) {
 boolean haptic = false;
 Serial.print("Input: ");
 Serial.println(input, DEC);
