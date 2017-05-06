@@ -17,7 +17,7 @@ In order to control the motors  we used the [Seeed Motor Shield V2.0](http://wik
 
 ## Power
 
-For power on the car we originally used a 4 AA batery pack that comes with the car chassis, which can be found above, and a 3 AAA battery pack that we found in series to supply roughly 9 volts for the Vin pin of the Arduino and motors on the car but this was messy and the batteries drained quickly. A better source of power was a 9 volt battery but any 9 volt portable power supply will work.
+For power on the car we originally used a 4 AA batery pack that comes with the car chassis, which can be found above, and a 3 AAA battery pack that we found in series to supply roughly 9 volts for the Vin pin of the Arduino and motors on the car but this was messy and the batteries drained quickly. We found that a better source of power was a 9 volt battery, but any 9 volt portable power supply will work.
 
 
 ## RF Communication
