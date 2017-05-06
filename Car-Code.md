@@ -15,11 +15,6 @@ The `distanceRead()` method returns the distance in centimeters that the ultraso
     }
 
 # Moving the Car
-
-For the motorshield we modified the Seeed Motor Shield Library which can be found [here](https://github.com/baller4/ECE_387_Group_Project/tree/master/Libraries/SeeedMotorShieldV2-master) in our repository and the original can be downloaded from their website [here](http://wiki.seeed.cc/Motor_Shield_V2.0/). The library needed to be modified because the original code used seeed_pwm file to do pwm by manipulating the registers of the Atmega328p chip but only for pins 9 and 10. Pins 9 and 10 were needed for the RF transmitter so we bypassed seed_pwm by using analogWrite for pwm instead as seen below.
-
-    analogWrite(SPEEDPIN_A,map(0-_speed,0,100,0,255));
-
 The movement of the car is all handled in the `void move(char * data)` function where data[0] should indicate the speed and data[1] should indicate the direction. This data array comes from the `readData()` function because the movement information is transmitted by the glove controller. In the first switch statement the speed is set to forward (100), backwards (-100), or stoped (0) based off of data[0] as seen below. 
 
     switch(data[0]){
@@ -47,21 +42,21 @@ In the second switch statement the speeds of the motors are adjusted to cause on
       case -3:
       if(speed1>0){
         speed1-=45;
-      }else{
+      }else if(speed1<0){
         speed1+=45;
       }
       break;
       case -2:
       if(speed1>0){
         speed1-=30;
-      }else{
+      }else if(speed1<0){
         speed1+=30;
       }
       break;
       case -1:
       if(speed1>0){
         speed1-=15;
-      }else{
+      }else if(speed1<0){
         speed1+=15;
       }
       break;
@@ -72,21 +67,21 @@ In the second switch statement the speeds of the motors are adjusted to cause on
       case 1:
       if(speed0>0){
         speed0-=15;
-      }else{
+      }else if(speed0<0){
         speed0+=15;
       }
       break;
       case 2:
       if(speed0>0){
         speed0-=30;
-      }else{
+      }else if(speed0<0){
         speed0+=30;
       }
       break;
       case 3:
       if(speed0>0){
         speed0-=45;
-      }else{
+      }else if(speed0<0){
         speed0+=45;
       }
       break;
@@ -95,3 +90,17 @@ In the second switch statement the speeds of the motors are adjusted to cause on
       speed0=0;
       speed1=0;
     }
+
+# Modifying the Seeed Motor Shield Library
+For the motorshield we modified the Seeed Motor Shield Library which can be found [here](https://github.com/baller4/ECE_387_Group_Project/tree/master/Libraries/SeeedMotorShieldV2-master) in our repository and the original can be downloaded from their website [here](http://wiki.seeed.cc/Motor_Shield_V2.0/). The library needed to be modified because the original code used seeed_pwm file to do pwm by manipulating the registers of the Atmega328p chip but only for pins 9 and 10. Pins 13-9 were needed for the RF transmitter so we bypassed `PWM.setPwm()` in the `speed()` function by using `analogWrite()` for pwm on pins 9 and 10 instead as seen below. The `map()` function is used to scale the the incoming speed from 0-100 to the min and max pwm values 0-255. 
+
+    analogWrite(SPEEDPIN_A,map(_speed,0,100,0,255));
+
+Pins 13, 12, 11 and 8 also needed to be changed because they were also used by the library but they could all be changed without issue through the h file as seen below because they are only used as digital output pins. The commented numbers are what the constants were originally supposed to be set to and represent where the wires need to be connected to on the shield.
+
+    #define MOTORSHIELD_IN1	2 //8
+    #define MOTORSHIELD_IN2	3 //11
+    #define MOTORSHIELD_IN3	4 //12
+    #define MOTORSHIELD_IN4	7 //13
+    #define SPEEDPIN_A		5 //9
+    #define SPEEDPIN_B		6 //10
