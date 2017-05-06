@@ -17,7 +17,7 @@ In order to control the motors  we used the [Seeed Motor Shield V2.0](http://wik
 
 ## Power
 
-For power on the car we originally used a 4 AA batery pack that comes with the car chassis, which can be found above, and a 3 AAA battery pack that we found in series to supply roughly 9 volts for the Vin pin of the Arduino and motors on the car but this was messy and the batteries drained quickly. We found that a better source of power was a 9 volt battery, but any 9 volt portable power supply will work.
+For power on the car we originally used a 4 AA batery pack that comes with the car chassis, which can be found above, and a 3 AAA battery pack that we found in series to supply roughly 9 Volts for the Vin pin of the Arduino and motors on the car but this was messy and the batteries drained quickly. We found that a better source of power was a 9 Volt battery, but any 9 Volt portable power supply will work.
 
 
 ## RF Communication
@@ -35,7 +35,7 @@ This driver can be bought at:
 
 https://www.sparkfun.com/products/14031?_ga=2.194916260.808284238.1493944850-1109133566.1486931036
 
-This chip is used to drive an LRA or ERM motor, in order to add simple haptics to a project. This driver in particular, was very nice to work with because it has tons of pre-loaded waveforms. If you would like more information on this driver, then please check out this other repository:
+This chip is used to drive an LRA or ERM motor in order to add simple haptics to a project. This driver in particular was very nice to work with because it has many pre-loaded waveforms. If you would like more information on this driver, then please check out this repository:
 
 https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/wiki/SparkFun-Haptic-Motor-Driver---DRV2605L
 
@@ -46,19 +46,19 @@ The data sheet can be found at: https://github.com/tanman8888/Haptic-Feedback-fo
 
 ![](https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/blob/master/Media/VibrationMotor.jpg)
 
-This small motor was great for our project, because it provided phone like vibrations while not getting in the way of the more useful components. You do need to be careful with the wires, because they do break off very easily.
+This small motor was great for our project because it provided phone like vibrations while not getting in the way of the more useful components. You do need to be careful with the wires because they break off very easily.
 
 
 ## Ultrasonic Sensor
 
 ![](https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/blob/master/Media/HC-SR04.jpg)
 
-The HC-SR04 ultrasonic sensor is a very simple module that allows the user to detect the distance in front of the sensor. It works very simply by sending out a high frequency signal and if that signal hits an object, then it will bounce back and be read by the sensor. The time it takes for the signal to return is then used to calculate the distance.I chose to use the HC-SR04 because of how easy the libraries are to use. It's very straight forward to use and adds an element of environmental awareness to a project. It runs on 5 V and only requires two input pins on the Arduino. The distance can then be calculate with the formula:
+The HC-SR04 ultrasonic sensor is a very simple module that allows the user to detect the distance in front of the sensor. It works very simply by sending out a high frequency signal and if that signal hits an object, then it will bounce back and be read by the sensor. The time it takes for the signal to return is then used to calculate the distance. I chose to use the HC-SR04 because of how easy the libraries are to use. It is very straight forward to use and adds an element of environmental awareness to a project. It runs on 5 Volts and only requires two input pins on the Arduino. The distance can then be calculate with the formula:
 
 `Distance=(time*speed of light)/2`
 
 
-This formula provides the distance in centimeters. The function Ultrasonic.distanceRead() will actually perform this calculation. I have provided a link below for the data sheet, if you are more interested in how it works.
+This formula provides the distance in centimeters. The function Ultrasonic.distanceRead() will actually perform this calculation. I have provided a link below for the data sheet if you are interested in how it works.
 
 Link: https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE-387-Midterm/blob/master/Documentation/HCSR04%20ultrasonic%20sensor.pdf
 
@@ -67,7 +67,7 @@ Link: https://github.com/tanman8888/Haptic-Feedback-for-Distance-Recognition-ECE
 
 ![](https://github.com/baller4/ECE_387_Group_Project/blob/master/Media/softpotpic.PNG)
 
-The softpot was used to control the speed of the car. The resistance of the softpot linearly changes from 100 Ohms to 10,000 Ohms. We were able to read this changing resistance by creating a simple voltage divider. This gives us values between 0 and 1016, which allowed us to have different thresholds
+The softpot was used to control the speed of the car. The resistance of the softpot linearly changes from 100 Ohms to 10,000 Ohms. We were able to read this changing resistance by creating a simple voltage divider. This gives us values between 0 and 1016, which allowed us to have different thresholds.
 
 
 ## SparkFun IMU Breakout - MPU-9250
